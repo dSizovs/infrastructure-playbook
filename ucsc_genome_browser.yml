@@ -105,6 +105,14 @@
             group: root
             mode: "0750"
 
+        - name: Ensure UCSC Genome Browser backup directory exists
+          ansible.builtin.file:
+            path: "{{ ucsc_genome_browser_host_backup_dir }}"
+            state: directory
+            owner: nobody
+            group: nobody
+            mode: "0700"
+
         - name: Deploy Vagrantfile for UCSC Genome Browser VM
           ansible.builtin.copy:
             dest: "{{ ucsc_genome_browser_vm_vagrant_project_dir }}/Vagrantfile"

@@ -15,6 +15,12 @@ ucsc_genome_browser_assemblies_env: "OS=linux MACH=x86_64"  # works around a bug
 
 ucsc_genome_browser_vm_gbd_dir: /srv/ucsc_genome_browser/
 ucsc_genome_browser_host_gbd_dir: /data/misc08/gbd/
+ucsc_genome_browser_host_backup_dir: /data/dnb01/ucsc_genome_browser/backups/
+
+ucsc_genome_browser_backup_dir: /var/backups/ucsc-genome-browser/
+# `nobody` works with and without NFS root squashing
+ucsc_genome_browser_backup_dir_owner: nobody
+ucsc_genome_browser_backup_dir_group: nobody
 
 ucsc_genome_browser_gbd_sync_enabled: false
 ucsc_genome_browser_gbd_sync_schedule: "Sun *-*-01..07 03:00"  # first Sunday of the month
@@ -35,6 +41,8 @@ ucsc_genome_browser_vm_shares:
   - host: "{{ ucsc_genome_browser_host_gbd_dir }}"
     guest: "{{ ucsc_genome_browser_vm_gbd_dir }}"
     readonly: true
+  - host: "{{ ucsc_genome_browser_host_backup_dir }}"
+    guest: "{{ ucsc_genome_browser_backup_dir }}"
   #  # TODO: default settings should be retrieved from the installation script
 ucsc_genome_browser_vm_keys: "{{ vault_ucsc_genome_browser_vm_keys }}"
 
